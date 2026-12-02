@@ -31,8 +31,9 @@ papersize: letterpaper
 # execute:
 #   echo: false
 docname: "Cirruculum vitae"
-# APA 7th edition with the bibliography sort removed, so each listing keeps
-# the order the cell prints it in (newest first), as vitae did.
+# Chicago author-date, numbered and sorted newest first: the newest
+# publication is 1, the oldest has the highest number.
+csl: chicago-cv-numbered.csl
 ---
 
 # Summary
