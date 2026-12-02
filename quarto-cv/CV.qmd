@@ -109,7 +109,10 @@ tribble(
   ~Start, ~Position, ~Organization,~Where, ~Description,
   "2025-2026", "Data Science Director", "AstraZeneca", "Gaithersburg, MD", "Statistical Leadership",
   "2020-2025", "Data Science Associate Director", "AstraZeneca", "Gaithersburg, MD", "scRNA-seq and ctDNA",
+  "2018-2021", "Co-chairman", "Department of Bioinformatics and Data Science, FAES Graduate School at NIH", "Bethesda, MD", "Data science and bioinformatics curriculum",
+  "2011-2020", "Chief Data Scientist and Co-Founder", "Zansors", "Arlington, VA", "Algorithms, signal processing and analytics for product R&D",
   "2010-2020", "Statistical Consultant", "National Institute of Arthritis, Musculoskeletal and Skin Disorders", "Bethesda, MD", "Observational and clinical studies in rheumatology",
+  "2009-2012", "Director, Machine Learning", "Tranzxn, LLC", "Gaithersburg, MD", "Predicting hospital acquired conditions",
   "2006-2009", "Assistant Professor", "Thomas Jefferson University", "Philadelphia, PA", "Cancer bioinformatics",
   "2001-2006", "Post-doctoral Fellow","National Cancer Institute", "Bethesda, MD", "Cancer epidemiology and microarrays"
 ) %>%
