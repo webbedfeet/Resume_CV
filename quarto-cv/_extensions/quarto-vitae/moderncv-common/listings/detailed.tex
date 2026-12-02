@@ -1,0 +1,18 @@
+$-- A full entry, against moderncv's own \cventry{years}{title}{employer}
+$-- {location}{grade}{description}. `grade` is moderncv-specific -- upstream
+$-- uses it for things like a degree class or a GPA -- and has no home among
+$-- the five conventional fields, so it is left empty; write it directly into
+$-- `what` or as a `why` bullet if you need it.
+\moderncventriesskip
+$for(entries)$
+\cventry
+  {$entries.when$}  % when
+  {$entries.what$}  % what
+  {$entries.with$}  % with
+  {$entries.where$} % where
+  {}                % grade (moderncv-specific, not a conventional field)
+  {$if(entries.why)$\begin{itemize}
+$for(entries.why)$    \item $entries.why$
+$endfor$  \end{itemize}$endif$}
+
+$endfor$

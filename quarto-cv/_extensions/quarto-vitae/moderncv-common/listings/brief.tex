@@ -1,0 +1,9 @@
+$-- One line per entry, against moderncv's own \cvitem{label}{text}: the date
+$-- as the label, `what` set bold with `with` and `where` run on after it.
+$-- `why` is deliberately ignored -- a listing that needs it wants `detailed`.
+\moderncventriesskip
+$for(entries)$
+\cvitem
+  {$entries.when$}
+  {\textbf{$entries.what$}$if(entries.with)$, $entries.with$$endif$$if(entries.where)$ ($entries.where$)$endif$}
+$endfor$

@@ -1,0 +1,21 @@
+$moderncv-preamble-top.tex()$
+
+%-------------------------------------------------------------------------------
+%	FANCY (COVER LETTER)
+%
+%	Addressed as a letter rather than laid out as a CV -- see
+%	moderncv-fancy.tex for the style itself, and for why
+%	\moderncventriesskip is redefined here, ahead of moderncv-preamble.tex's
+%	\providecommand -- a letter may still carry a listing, such as a table of
+%	selection criteria, in the same syntax as the CV.
+%-------------------------------------------------------------------------------
+\moderncvstyle{fancy}
+
+\newcommand{\moderncventriesskip}{}
+
+$moderncv-color.tex()$
+$moderncv-preamble.tex()$
+
+\begin{document}
+$moderncv-letter.tex()$
+\end{document}

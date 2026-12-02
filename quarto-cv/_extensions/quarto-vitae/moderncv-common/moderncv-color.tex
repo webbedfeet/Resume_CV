@@ -1,0 +1,21 @@
+%-------------------------------------------------------------------------------
+%	COLOUR SCHEME
+%
+%	Called from every `moderncv-<style>.tex`, right after \moderncvstyle{}.
+%	Upstream's own palette is nine named colour schemes rather than an
+%	arbitrary hex value, so `sectcol` is read as one of those names here
+%	instead of as a hex string. `headcolor` is accepted as an alias, but still
+%	has to name a moderncv colour scheme rather than a hex value.
+%
+%	Valid names: black, blue, burgundy, cerulean, green, grey, orange, purple,
+%	red -- see the moderncvcolor*.sty files shipped with the moderncv package.
+%-------------------------------------------------------------------------------
+$if(sectcol)$
+\moderncvcolor{$sectcol$}
+$else$
+$if(headcolor)$
+\moderncvcolor{$headcolor$}
+$else$
+\moderncvcolor{blue}
+$endif$
+$endif$

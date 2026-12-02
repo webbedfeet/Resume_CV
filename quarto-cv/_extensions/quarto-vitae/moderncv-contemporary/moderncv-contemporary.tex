@@ -1,0 +1,22 @@
+$moderncv-preamble-top.tex()$
+
+%-------------------------------------------------------------------------------
+%	CONTEMPORARY
+%
+%	The newest of the six (added 2023) and the most actively developed:
+%	a full-bleed gradient banner in the accent colour behind the header, with
+%	an optional QR code.
+%
+%	Unlike the other five styles, contemporary reads `headtext` from the colour
+%	scheme while it is loading rather than only afterwards (moderncvstyle
+%	contemporary.sty:49), so \moderncvcolor has to run first here -- the
+%	reverse of upstream's own general-purpose order, which every other style
+%	in this repository still follows.
+%-------------------------------------------------------------------------------
+$moderncv-color.tex()$
+\moderncvstyle{contemporary}
+$moderncv-preamble.tex()$
+
+\begin{document}
+$moderncv-body.tex()$
+\end{document}

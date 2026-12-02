@@ -1,0 +1,18 @@
+$-- A category paired with its members, against moderncv's own
+$-- \cvitem{label}{text}. The members are given either as one string in `with`
+$-- or as a list in `why`, joined with commas.
+$--
+$-- moderncv's own skill matrix (\cvskill{1-5} in moderncvskillmatrix.sty) draws
+$-- a level with no label of its own, built for exactly one shape. Ratings are
+$-- written as content instead, with the `{{< stars >}}` and `{{< bar >}}`
+$-- shortcodes -- so a member list may freely mix plain skills with rated ones:
+$--
+$--   | what     | with                       |
+$--   |----------|----------------------------|
+$--   | Cooking  | {{< stars 4 >}} baking     |
+\moderncventriesskip
+$for(entries)$
+\cvitem
+  {$entries.what$}
+  {$if(entries.with)$$entries.with$$else$$for(entries.why)$$entries.why$$sep$, $endfor$$endif$}
+$endfor$

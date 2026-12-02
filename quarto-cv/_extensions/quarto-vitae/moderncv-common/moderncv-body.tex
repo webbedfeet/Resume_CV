@@ -1,0 +1,31 @@
+%-------------------------------------------------------------------------------
+%	DOCUMENT BODY
+%
+%	Called between \begin{document} and \end{document} by every
+%	`moderncv-<style>.tex`. The title block is one line the same way in every
+%	style -- \makecvtitle reads whatever \name/\title/\address/... were set to
+%	in moderncv-preamble.tex and lays them out however the chosen style does --
+%	so it lives here rather than being repeated per style.
+%-------------------------------------------------------------------------------
+\makecvtitle
+
+$if(linestretch)$
+\setstretch{$linestretch$}
+$endif$
+
+$for(include-before)$
+$include-before$
+$endfor$
+
+$body$
+
+$before-bib.tex()$
+
+$if(nocite-ids)$
+\nocite{$for(nocite-ids)$$it$$sep$, $endfor$}
+$endif$
+$biblio.tex()$
+
+$for(include-after)$
+$include-after$
+$endfor$

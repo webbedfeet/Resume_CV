@@ -1,0 +1,25 @@
+$moderncv-preamble-top.tex()$
+
+%-------------------------------------------------------------------------------
+%	FANCY
+%
+%	A vertical accent rule runs the length of the page beside every
+%	section and entry, with contact details set in a narrow column of their
+%	own to its left rather than under the title.
+%-------------------------------------------------------------------------------
+\moderncvstyle{fancy}
+
+% \section, \cvitem and \cventry all draw this rule as part of the same
+% table, each row picking up where the last left off (moderncvbodyv.sty's own
+% `\vspace*{-\separatorrulewidth}` hack) -- a listing's usual gap before its
+% first entry would otherwise show up as a break in it, so fancy takes no
+% extra gap here and relies on \cvitem's own row spacing instead. Set before
+% moderncv-preamble.tex's \providecommand, so that default is the one skipped.
+\newcommand{\moderncventriesskip}{}
+
+$moderncv-color.tex()$
+$moderncv-preamble.tex()$
+
+\begin{document}
+$moderncv-body.tex()$
+\end{document}

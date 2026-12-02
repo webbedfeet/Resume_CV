@@ -1,0 +1,166 @@
+%-------------------------------------------------------------------------------
+%	PREAMBLE
+%
+%	Called from every `moderncv-<style>.tex`, after \moderncvstyle{} and
+%	\moderncvcolor{}: the personal information that fills \makecvtitle,
+%	Pandoc's own preamble, and the rating shortcodes' drawing commands. Kept
+%	in one place so a change here reaches every style.
+%
+%	Page geometry itself is set earlier, in moderncv-preamble-top.tex: several
+%	of moderncv's lengths (\hintscolumnwidth among them) are fractions of
+%	\textwidth computed once, when \moderncvstyle{} runs, rather than
+%	recomputed against whatever \textwidth is in effect when the page is
+%	built -- so geometry has to be loaded before that call, not after it.
+%-------------------------------------------------------------------------------
+
+%-------------------------------------------------------------------------------
+%	PERSONAL INFORMATION
+%-------------------------------------------------------------------------------
+\name{$name$}{$if(surname)$$surname$$endif$}
+$if(position)$\title{$position$}$endif$
+$-- Contact details come from the `social` front matter, normalised by the
+$-- curriculum filter into one list (see its README). Services moderncv knows
+$-- are drawn by \social, which supplies the icon and link itself; anything
+$-- else (and `custom` entries) is run into \extrainfo, which takes one block
+$-- of free text, after any `extrainfo` the author wrote.
+\makeatletter
+\gdef\cvextrabuf{}
+\newcommand{\cvaddextra}[1]{%
+  \ifx\cvextrabuf\@empty\else\g@addto@macro\cvextrabuf{\textbardbl{} }\fi
+  \g@addto@macro\cvextrabuf{#1}}
+\makeatother
+$for(extrainfo)$\cvaddextra{$extrainfo$}
+$endfor$
+$for(social)$
+$if(social.is.address)$
+$-- \address takes street/city/country as three arguments; the free-text
+$-- address goes in the first and the others are left empty.
+\address{$social.label$}{}{}
+$elseif(social.is.phone)$
+\phone{$social.label$}
+$elseif(social.is.email)$
+\email{$social.label$}
+$elseif(social.is.website)$
+\homepage{$social.label$}
+$elseif(social.is.mastodon)$
+\social[mastodon][$social.url$]{$social.label$}
+$elseif(social.is.linkedin)$
+\social[linkedin]{$social.handle$}
+$elseif(social.is.github)$
+\social[github]{$social.handle$}
+$elseif(social.is.gitlab)$
+\social[gitlab]{$social.handle$}
+$elseif(social.is.bitbucket)$
+\social[bitbucket]{$social.handle$}
+$elseif(social.is.stackoverflow)$
+\social[stackoverflow]{$social.handle$}
+$elseif(social.is.twitter)$
+\social[twitter]{$social.handle$}
+$elseif(social.is.xing)$
+\social[xing]{$social.handle$}
+$elseif(social.is.skype)$
+\social[skype]{$social.handle$}
+$elseif(social.is.orcid)$
+\social[orcid]{$social.handle$}
+$elseif(social.is.researchgate)$
+\social[researchgate]{$social.handle$}
+$elseif(social.is.googlescholar)$
+\social[googlescholar]{$social.handle$}
+$elseif(social.is.telegram)$
+\social[telegram]{$social.handle$}
+$elseif(social.is.whatsapp)$
+\social[whatsapp]{$social.handle$}
+$elseif(social.is.medium)$
+\social[medium]{$social.handle$}
+$else$
+\cvaddextra{$if(social.url)$\href{$social.url$}{$social.label$}$else$$social.label$$endif$}
+$endif$
+$endfor$
+\extrainfo{\cvextrabuf}
+$-- A short statement under the title, which moderncv calls \quote.
+$if(aboutme)$\quote{$aboutme$}$endif$
+$if(profilepic)$\photo[$if(profilepic-width)$$profilepic-width$$else$64pt$endif$]{$profilepic$}$endif$
+
+%-------------------------------------------------------------------------------
+%	PANDOC SUPPORT
+%-------------------------------------------------------------------------------
+% Upstream leaves hyperlinks in its own accent colour rather than boxed, which
+% is what `hidelinks` gives; the hypersetup partial below still lets
+% `colorlinks: true` override it.
+\PassOptionsToPackage{hidelinks}{hyperref}
+
+% common.latex is required in every custom Quarto LaTeX template, and calls
+% pandoc.tex, which in turn brings in syntax highlighting, tables.tex,
+% graphics.tex, citations.tex, babel-lang.tex, tightlist.tex, biblio-config.tex
+% and header-includes. Do not hand-copy any of those: they are Pandoc's to
+% maintain, and a stale local copy silently drifts out of step with the reader.
+$common.latex()$
+$after-header-includes.latex()$
+$hypersetup.latex()$
+
+% Honours mainfont/sansfont/monofont and the fontfamily options, the same way
+% as any other Quarto pdf. fonts.latex is NOT called: it would load lmodern
+% over the top of whatever font the chosen style already set up.
+$font-settings.latex()$
+
+%-------------------------------------------------------------------------------
+%	SECOND HEADING LEVEL
+%-------------------------------------------------------------------------------
+% moderncv defines \section (mapped from a level-1 heading by moderncv.lua)
+% but no second level of its own -- none of its styles need one for a CV's
+% usual two-level structure of a section and its entries. A plain bold run-in
+% line, in the section colour, serves every style without contradicting any of
+% their built-in rules.
+\newcommand{\cvsubsection}[1]{\par\textbf{\textcolor{color1}{#1}}\par\smallskip}
+
+%-------------------------------------------------------------------------------
+%	ENTRY LIST SPACING
+%
+%	The gap a listing template (detailed.tex, brief.tex, skills.tex,
+%	generic.tex) leaves between a section's own paragraph text and its first
+%	entry. \providecommand rather than \newcommand, so a style that already
+%	set this -- fancy, which draws a vertical rule through that same gap and
+%	would rather it stayed unbroken -- keeps its own definition.
+%-------------------------------------------------------------------------------
+\providecommand{\moderncventriesskip}{\medskip}
+
+%-------------------------------------------------------------------------------
+%	RATING SHORTCODES
+%
+%	The drawing commands behind the `{{< stars >}}` and `{{< bar >}}`
+%	shortcodes (see stars.lua and bar.lua). moderncv's own skill matrix
+%	(moderncvskillmatrix.sty's \cvskill) draws a rating with no label attached,
+%	built for exactly one shape -- a level from 1 to 5, next to a category
+%	handled elsewhere -- so a listing would still have to name its own label.
+%	The shortcodes are used instead: a rating is content, written wherever the
+%	thing it rates is written, in any listing style or in a sentence, not a
+%	shape a listing has to be given ahead of time.
+%-------------------------------------------------------------------------------
+\usepackage{tikz}
+% \faIcon itself comes from moderncv's own icon set (moderncviconssymbols.sty,
+% which every style loads by default under its "symbols" option) rather than
+% from loading fontawesome5 again here -- it does not guard its own re-loading,
+% and moderncv's own compatibility shims for it collide with a second load.
+
+\newcommand{\cvstarfull}{\textcolor{color1}{\faIcon{star}}}
+\newcommand{\cvstarempty}{\textcolor{color2!30}{\faIcon[regular]{star}}}
+
+\makeatletter
+% \cvstars{filled}{total}
+\newcommand{\cvstars}[2]{%
+  \@tempcnta=0\relax
+  \@whilenum\@tempcnta<#1\do{\cvstarfull\advance\@tempcnta by 1\relax}%
+  \@whilenum\@tempcnta<#2\do{\cvstarempty\advance\@tempcnta by 1\relax}}
+\makeatother
+
+\newlength{\cvbarlength}
+\newcommand{\cvbarwidth}{0.4\linewidth}
+\newcommand{\cvbarheight}{0.15}
+
+% \cvbar{fraction} -- #1 between 0 and 1.
+\newcommand{\cvbar}[1]{%
+  \setlength{\cvbarlength}{\cvbarwidth}%
+  \begin{tikzpicture}[baseline, rounded corners=1.5pt, very thin]
+    \fill [color2!30] (0,0) rectangle (\cvbarlength, \cvbarheight);
+    \fill [color1] (0,0) rectangle (#1\cvbarlength, \cvbarheight);
+  \end{tikzpicture}}

@@ -1,0 +1,55 @@
+%-------------------------------------------------------------------------------
+%	LETTER
+%
+%	Called between \begin{document} and \end{document} by every
+%	`moderncv-<style>-letter.tex`, the same way moderncv-body.tex is for the
+%	CV format. \recipient, \date, \subject, \opening, \closing and \enclosure
+%	are plain commands that \makelettertitle and \makeletterclosing read when
+%	called right after, so they need no earlier home than moderncv-body.tex's
+%	own \makecvtitle does -- unlike moderncv-preamble.tex's personal
+%	information, which both formats share and which is set before
+%	\begin{document} regardless.
+%-------------------------------------------------------------------------------
+$-- moderncv's own \recipient prints both arguments unconditionally, but --
+$-- unlike Awesome-CV's class -- lays out cleanly with an empty second
+$-- argument, so no fallback is needed for a letter that names no recipient.
+\recipient
+  {$if(recipient-name)$$recipient-name$$endif$}
+  {$if(recipient-address)$$for(recipient-address)$$recipient-address$$sep$ \\ $endfor$$endif$}
+\date{$if(letter-date)$$letter-date$$else$$date$$endif$}
+$if(letter-title)$
+\subject{$letter-title$}
+$endif$
+\opening{$if(letter-opening)$$letter-opening$$endif$}
+\closing{$if(letter-closing)$$letter-closing$$else$Sincerely,$endif$}
+$-- The optional argument is left empty rather than defaulted here, since
+$-- \enclname already falls back to the class's own "Enclosure" when it is.
+$-- Several enclosures may be listed, and are printed on the one line.
+$if(letter-enclosure)$
+\enclosure[$if(letter-enclosure-name)$$letter-enclosure-name$$endif$]{$for(letter-enclosure)$$letter-enclosure$$sep$, $endfor$}
+$endif$
+
+\makelettertitle
+
+$if(linestretch)$
+\setstretch{$linestretch$}
+$endif$
+
+$for(include-before)$
+$include-before$
+$endfor$
+
+$body$
+
+\makeletterclosing
+
+$before-bib.tex()$
+
+$if(nocite-ids)$
+\nocite{$for(nocite-ids)$$it$$sep$, $endfor$}
+$endif$
+$biblio.tex()$
+
+$for(include-after)$
+$include-after$
+$endfor$

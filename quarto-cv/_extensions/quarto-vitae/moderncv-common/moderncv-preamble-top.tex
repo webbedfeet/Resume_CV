@@ -1,0 +1,38 @@
+%-------------------------------------------------------------------------------
+%	DOCUMENT DEFINITION
+%
+%	Called first from every `moderncv-<style>.tex`, before that style's own
+%	\moderncvstyle{} and \moderncvcolor{} calls -- both need the class already
+%	loaded, and moderncv reads its own colour/style options from class options
+%	set here rather than from a partial called afterwards.
+%-------------------------------------------------------------------------------
+$passoptions.latex()$
+$doc-class.tex()$
+
+% moderncv sets no margins of its own -- several of its lengths (the hints
+% column, the quote width, ...) are fractions of \textwidth computed once,
+% when \moderncvstyle{} runs below, rather than recomputed later against
+% whatever \textwidth is in effect -- so geometry has to load here, before
+% that call, not after it. Upstream's own example templates for every style
+% follow the same order, and all load geometry at `scale=0.75`; without it,
+% LaTeX's own class defaults leave a \textwidth far too narrow for
+% moderncv's layout, and things like a long email address overrun their
+% column. `geometry` in the front matter overrides this default.
+\usepackage[$if(geometry)$$for(geometry)$$geometry$$sep$,$endfor$$else$scale=0.75$endif$]{geometry}
+
+% moderncv is a from-scratch class rather than one built on article, and never
+% defines \@makefntext -- footnotes are not something a CV usually needs. The
+% `caption` package Pandoc's common.latex() loads unconditionally reads it at
+% load time regardless, so without this definition (article.cls's own,
+% unchanged) that load fails with "Undefined control sequence".
+\makeatletter
+\long\def\@makefntext#1{\parindent 1em\noindent\hb@xt@1.8em{\hss\@makefnmark}#1}
+\makeatother
+
+% classic, casual and fancy set no font of their own under pdflatex, leaving
+% plain (bitmap) Computer Modern -- which then fails outright once
+% font-settings.latex() below turns on microtype, whose expansion feature
+% needs a scalable font. Latin Modern is the standard drop-in scalable
+% replacement, and font-settings.latex() still overrides it if `mainfont` is
+% set.
+\usepackage{lmodern}
