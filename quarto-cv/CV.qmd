@@ -181,7 +181,9 @@ tribble(
   'M.S. in Statistics', '1995','University of Washington','Seattle, WA',NA,
   'Ph.D. in Biostatistics','2001','University of Washington','Seattle, WA',NA,
   'Post-doctoral training','2001-2006','National Cancer Institute','Bethesda, MD','Genetic epidemiology, statistical genetics, bioinformatics'
-)
+) %>%
+  # An NA description prints as a literal "NA" bullet; "" prints nothing.
+  dplyr::mutate(What = dplyr::coalesce(What, ""))
   # detailed_entries(Degree, Year, Institution, Where)
 ```
 
