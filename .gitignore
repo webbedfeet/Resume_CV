@@ -31,3 +31,8 @@ quarto-cv/moderncv/*
 
 # LaTeX intermediate from rendering with keep-tex
 quarto-cv/CV.tex
+
+# Claude Code files (project memory and local settings)
+**/CLAUDE.md
+**/CLAUDE.local.md
+**/.claude/
