@@ -287,24 +287,6 @@ h_index_date <- if (is.na(h_index)) h_index_fallback_date else format(Sys.Date()
 if (is.na(h_index)) h_index <- h_index_fallback
 ```
 
-## Ph.D. Thesis
-
-```{r}
-#| vitae:
-#|   style: bibliography
-#| comment: ""
-print_bib("thesis")
-```
-
-## Books
-
-```{r}
-#| vitae:
-#|   style: bibliography
-#| comment: ""
-print_bib("book")
-```
-
 ## Articles
 
 I have `r n_articles` peer-reviewed publications and abstracts.  A full listing and citation statistics are available at my [Google Scholar page](https://scholar.google.com/citations?user=EgaGUCwAAAAJ&hl=en){target="_blank"}.
@@ -316,4 +298,22 @@ My h-index, as reported by Google Scholar, is `r h_index` (as of `r h_index_date
 #|   style: bibliography
 #| comment: ""
 print_bib(c("thesis", "book"), exclude = TRUE)
+```
+
+## Books
+
+```{r}
+#| vitae:
+#|   style: bibliography
+#| comment: ""
+print_bib("book")
+```
+
+## Ph.D. Thesis
+
+```{r}
+#| vitae:
+#|   style: bibliography
+#| comment: ""
+print_bib("thesis")
 ```
