@@ -157,12 +157,12 @@ cv_table <- function(df, first = 0.17) {
 ```{r teaching, results='asis'}
 tribble(
   ~Start, ~Course, ~Location, ~Notes, ~URL,
-  "2026 -- present", "Big Data and Cloud Computing", "George Washington University", "", "",
-  "2024 -- 2025", "Biological and Biomedical Data Science", "Georgetown University", "", "",
+  "2026 -- present", "Big Data and Cloud Computing", "Masters in Data Science, George Washington University", "", "",
+  "2024 -- 2025", "Biological and Biomedical Data Science", "Masters in Data Science, Georgetown University", "", "",
   "2024 -- 2026", "Data Visualization using R", "AstraZeneca", "", "",
   "2020 -- 2023", "Practical R", "AstraZeneca", "", "",
-  "2020 -- 2025", "Advanced Data Visualization", "Georgetown University", "", "",
-  "2020 -- 2024", "Big Data Analytics and Cloud Computing", "Georgetown University", "","",
+  "2020 -- 2025", "Advanced Data Visualization", "Masters in Data Science, Georgetown University", "", "",
+  "2020 -- 2024", "Big Data Analytics and Cloud Computing", "Masters in Data Science, Georgetown University", "","",
   "2021", "Data Science using Python", "FAES, NIH", "A 3-day online workshop introducing data science", "https://www.araastat.com/BIOF085",
   "2021", "Data Visualization using Python", 'FAES, NIH', '', 'https://www.araastat.com/BIOF440',
   "2019 -- 2020", "Data Visualization using R", "FAES, NIH", "","https://www.araastat.com/BIOF439",
