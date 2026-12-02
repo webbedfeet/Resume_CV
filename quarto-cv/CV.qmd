@@ -250,14 +250,32 @@ tribble(
 
 # Publications
 
+```{r bib-helper}
+# The vitae bibliography carrier has no type filter, but it reads BibTeX that
+# a cell prints. print_bib() prints the publications.bib entries of the given
+# BibTeX types (or all others, with exclude = TRUE); each cell is its own
+# citeproc run, so numbering restarts in every subsection.
+bib_lines <- readLines("publications.bib", encoding = "UTF-8")
+bib_entries <- split(bib_lines, cumsum(grepl("^@", bib_lines)))
+bib_entries <- bib_entries[grepl("^@", vapply(bib_entries, `[`, "", 1))]
+bib_types <- tolower(sub("^@([A-Za-z]+)\\{.*", "\\1", vapply(bib_entries, `[`, "", 1)))
+
+print_bib <- function(types, exclude = FALSE) {
+  keep <- xor(bib_types %in% types, exclude)
+  cat(unlist(bib_entries[keep]), sep = "\n")
+}
+
+# Entries in the Articles subsection, for the count in its introduction.
+n_articles <- sum(!bib_types %in% c("thesis", "book"))
+```
+
 ## Ph.D. Thesis
 
 ```{r}
 #| vitae:
 #|   style: bibliography
 #| comment: ""
-#| eval: false
-bl |> filter(type=='thesis') |> print_bib()
+print_bib("thesis")
 ```
 
 ## Books
@@ -266,22 +284,17 @@ bl |> filter(type=='thesis') |> print_bib()
 #| vitae:
 #|   style: bibliography
 #| comment: ""
-#| eval: false
-bl %>% dplyr::filter(type=='book') %>% arrange(desc(issued)) %>% print_bib()
+print_bib("book")
 ```
 
 ## Articles
 
-I have 88 peer-reviewed publications and abstracts.  A full listing and citation statistics are available at my [Google Scholar page](https://scholar.google.com/citations?user=EgaGUCwAAAAJ&hl=en){target="_blank"}
+I have `r n_articles` peer-reviewed publications and abstracts.  A full listing and citation statistics are available at my [Google Scholar page](https://scholar.google.com/citations?user=EgaGUCwAAAAJ&hl=en){target="_blank"}
 \vspace{0.5cm}
 
-```{r, eval = FALSE}
-bl |> filter(type=='article-journal') |> arrange(desc(issued)) |> select(-URL)
+```{r}
+#| vitae:
+#|   style: bibliography
+#| comment: ""
+print_bib(c("thesis", "book"), exclude = TRUE)
 ```
-
-
-
-# Publications
-
-::: {.entries style="bibliography" file="publications.bib"}
-:::
