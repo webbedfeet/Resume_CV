@@ -34,7 +34,19 @@ docname: "Cirruculum vitae"
 # Chicago author-date, numbered and sorted newest first: the newest
 # publication is 1, the oldest has the highest number.
 csl: chicago-cv-numbered.csl
+# no_dates: true renders the version without work/education dates and with
+# only recent publications (see render-cv.sh):
+#   quarto render CV.qmd -P no_dates:true -o CV-nodates.pdf
+params:
+  no_dates: false
 ---
+
+```{r setup}
+no_dates <- isTRUE(params$no_dates)
+# Blank out a date column in the no-dates version. "" rather than NA, which
+# vitae would print as the text "NA".
+hide_date <- function(x) if (no_dates) rep("", length(x)) else as.character(x)
+```
 
 # Summary
 
@@ -59,7 +71,8 @@ tribble(
   2026, "Statistical Science Director", "AstraZeneca", "Gaithersburg, MD", "Multivariable go/no go decision-making",
   2020, 'Adjunct Professor', 'George Washington University','Washington DC', 'Big Data and Cloud Computing'
 ) %>%
-  mutate(Start = paste0(Start, '--'))
+  mutate(Start = paste0(Start, '--')) %>%
+  mutate(Start = hide_date(Start))
 
 
 ```
@@ -79,7 +92,8 @@ tribble(
   2016, "Affiliate Faculty", "Department of Systems Biology, George Mason University", "Fairfax, VA",NA,
   2020, "Adjunct Faculty", "Data Science and Analytics, Georgetown University", "Washington, DC", NA
 ) %>%
-  mutate(Start = paste0(Start, '--'))
+  mutate(Start = paste0(Start, '--')) %>%
+  mutate(Start = hide_date(Start))
 
 ```
 
@@ -95,8 +109,11 @@ tribble(
   ~Start, ~Position, ~Organization,~Where, ~Description,
   "2025-2026", "Data Science Director", "AstraZeneca", "Gaithersburg, MD", "Statistical Leadership",
   "2020-2025", "Data Science Associate Director", "AstraZeneca", "Gaithersburg, MD", "scRNA-seq and ctDNA",
-  "2010-2020", "Statistical Consultant", "National Institute of Arthritis, Musculoskeletal and Skin Disorders", "Bethesda, MD", "Observational and clinical studies in rheumatology"
-)
+  "2010-2020", "Statistical Consultant", "National Institute of Arthritis, Musculoskeletal and Skin Disorders", "Bethesda, MD", "Observational and clinical studies in rheumatology",
+  "2006-2009", "Assistant Professor", "Thomas Jefferson University", "Philadelphia, PA", "Cancer bioinformatics",
+  "2001-2006", "Post-doctoral Fellow","National Cancer Institute", "Bethesda, MD", "Cancer epidemiology and microarrays"
+) %>%
+  mutate(Start = hide_date(Start))
 ```
 # Recent Teaching
 
@@ -116,6 +133,12 @@ AstraZeneca and help organize internal data science forums and conferences.
 # listings are written as a borderless tabular instead. Cells hold raw LaTeX
 # (\textbf, \href, \emph), so nothing is escaped.
 cv_table <- function(df, first = 0.17) {
+  # No-dates version: drop the date column and print a one-column listing.
+  if (no_dates) {
+    cat("\n\\noindent\\begin{tabular}{@{}>{\\raggedright\\arraybackslash}p{\\linewidth}@{}}\n",
+        paste(df[[2]], collapse = " \\\\\n"), " \\\\\n\\end{tabular}\n\n", sep = "")
+    return(invisible())
+  }
   rows <- paste(df[[1]], df[[2]], sep = " & ", collapse = " \\\\\n")
   cat(
     "\n\\noindent\\begin{tabular}{@{}",
@@ -183,7 +206,7 @@ tribble(
   'Post-doctoral training','2001-2006','National Cancer Institute','Bethesda, MD','Genetic epidemiology, statistical genetics, bioinformatics'
 ) %>%
   # An NA description prints as a literal "NA" bullet; "" prints nothing.
-  dplyr::mutate(What = dplyr::coalesce(What, ""))
+  dplyr::mutate(What = dplyr::coalesce(What, ""), Year = hide_date(Year))
   # detailed_entries(Degree, Year, Institution, Where)
 ```
 
@@ -208,7 +231,8 @@ tribble(
   '2009-2012', 'Director, Machine Learning','Tranzxn, LLC', 'Gaithersburg, MD', 'Developing models for predicting hospital acquired conditions',
   '2006-2009', 'Assistant Professor', 'Division of Biostatistics, Thomas Jefferson University', 'Philadelphia, PA','Biostatistics, Bioinformatics, Oncology',
   '2006-2009', 'Assistant Professor', 'Division of Biostatistics, Thomas Jefferson University', 'Philadelphia, PA','Supported the Kimmel Cancer Center'
-)
+) %>%
+  mutate(Start = hide_date(Start))
 ```
 
 
@@ -253,18 +277,40 @@ tribble(
 # Publications
 
 ```{r bib-helper}
-# The vitae bibliography carrier has no type filter, but it reads BibTeX that
-# a cell prints. print_bib() prints the publications.bib entries of the given
-# BibTeX types (or all others, with exclude = TRUE); each cell is its own
-# citeproc run, so numbering restarts in every subsection.
+# The vitae bibliography carrier has no type filter, but it reads BibTeX from
+# a fenced bibtex block inside an .entries div. bib_section() writes one for the
+# publications.bib entries of the given BibTeX types (or all others, with
+# exclude = TRUE), preceded by its heading if one is given, and writes nothing
+# at all when no entry qualifies. Each list is its own citeproc run, so
+# numbering restarts in every subsection.
 bib_lines <- readLines("publications.bib", encoding = "UTF-8")
 bib_entries <- split(bib_lines, cumsum(grepl("^@", bib_lines)))
 bib_entries <- bib_entries[grepl("^@", vapply(bib_entries, `[`, "", 1))]
 bib_types <- tolower(sub("^@([A-Za-z]+)\\{.*", "\\1", vapply(bib_entries, `[`, "", 1)))
+bib_years <- vapply(bib_entries, function(e) {
+  hit <- regmatches(e, regexpr("^\\s*(date|year)\\s*=\\s*\\{?[0-9]{4}", e))
+  if (length(hit)) as.integer(sub(".*([0-9]{4})$", "\\1", hit[1])) else NA_integer_
+}, integer(1))
 
-print_bib <- function(types, exclude = FALSE) {
-  keep <- xor(bib_types %in% types, exclude)
-  cat(unlist(bib_entries[keep]), sep = "\n")
+# The no-dates version lists only the last five years (this year and the four
+# before it); the normal version lists everything.
+pub_cutoff <- if (no_dates) as.integer(format(Sys.Date(), "%Y")) - 4L else -Inf
+
+# strip_dates: in the no-dates version, list every entry but with its date
+# removed (the CSL prints nothing for a missing date), instead of keeping only
+# the last five years. Used for books and the thesis.
+bib_section <- function(types, exclude = FALSE, title = NULL, strip_dates = FALSE) {
+  in_window <- if (no_dates && !strip_dates) !is.na(bib_years) & bib_years >= pub_cutoff else TRUE
+  keep <- xor(bib_types %in% types, exclude) & in_window
+  if (!any(keep)) return(invisible())
+  entries <- bib_entries[keep]
+  if (no_dates && strip_dates) {
+    entries <- lapply(entries, function(e) e[!grepl("^\\s*(date|year)\\s*=", e)])
+  }
+  if (!is.null(title)) cat("## ", title, "\n\n", sep = "")
+  cat("::: {.entries style=\"bibliography\"}\n\n", "```bibtex\n",
+      paste(unlist(entries), collapse = "\n"),
+      "\n```\n\n:::\n\n", sep = "")
 }
 
 # Entries in the Articles subsection, for the count in its introduction.
@@ -293,29 +339,17 @@ if (is.na(h_index)) h_index <- h_index_fallback
 
 I have `r n_articles` peer-reviewed publications and abstracts.  A full listing and citation statistics are available at my [Google Scholar page](https://scholar.google.com/citations?user=EgaGUCwAAAAJ&hl=en){target="_blank"}.
 My h-index, as reported by Google Scholar, is `r h_index` (as of `r h_index_date`).
+`r if (no_dates) "Publications from the last five years are listed below." else ""`
 \vspace{0.5cm}
 
-```{r}
-#| vitae:
-#|   style: bibliography
-#| comment: ""
-print_bib(c("thesis", "book"), exclude = TRUE)
+```{r articles, results='asis'}
+bib_section(c("thesis", "book"), exclude = TRUE)
 ```
 
-## Books
-
-```{r}
-#| vitae:
-#|   style: bibliography
-#| comment: ""
-print_bib("book")
+```{r books, results='asis'}
+bib_section("book", title = "Books", strip_dates = TRUE)
 ```
 
-## Ph.D. Thesis
-
-```{r}
-#| vitae:
-#|   style: bibliography
-#| comment: ""
-print_bib("thesis")
+```{r thesis, results='asis'}
+bib_section("thesis", title = "Ph.D. Thesis", strip_dates = TRUE)
 ```

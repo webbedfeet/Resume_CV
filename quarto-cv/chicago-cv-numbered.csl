@@ -32,6 +32,14 @@
     <updated>2025-08-07T00:00:00+00:00</updated>
     <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
   </info>
+  <!-- CV variant: print nothing for a missing date instead of "n.d.", so the
+       no-dates CV can list books and the thesis with their dates removed. -->
+  <locale>
+    <terms>
+      <term name="no date" form="short"></term>
+      <term name="no date"></term>
+    </terms>
+  </locale>
   <locale xml:lang="en">
     <terms>
       <!-- Chicago omits 'by' from `verb-short` forms; it abbreviates only the most common roles -->
