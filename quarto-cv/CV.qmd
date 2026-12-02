@@ -319,23 +319,33 @@ bib_section <- function(types, exclude = FALSE, title = NULL, strip_dates = FALS
 # Entries in the Articles subsection, for the count in its introduction.
 n_articles <- sum(!bib_types %in% c("thesis", "book"))
 
-# h-index as shown on the Google Scholar profile, read at render time. Scholar
-# sometimes blocks scripted requests, so fall back to the last known value
-# (update both lines when you notice it has changed).
+# h-index as shown on the Google Scholar profile, read at render time. Every
+# successful read is saved to h-index.dcf (value + month), so the fallback used
+# when Scholar blocks the request (it sometimes does) is always the last value
+# seen, with the month it was seen. The file only changes when either changes.
 scholar_url <- "https://scholar.google.com/citations?user=EgaGUCwAAAAJ&hl=en"
-h_index_fallback <- 42L
-h_index_fallback_date <- "December 2026"
+h_index_cache <- "h-index.dcf"
 
 h_index <- tryCatch({
   con <- url(scholar_url, headers = c(`User-Agent` = "Mozilla/5.0"))
-  page <- paste(readLines(con, warn = FALSE), collapse = "")
+  # suppressWarnings: a failed request warns, and knitr would print that
+  # warning into the CV.
+  page <- paste(suppressWarnings(readLines(con, warn = FALSE)), collapse = "")
   close(con)
   hit <- regmatches(page, regexec('h-index</a></td><td class="gsc_rsb_std">([0-9]+)', page))[[1]]
   if (length(hit) == 2) as.integer(hit[2]) else NA_integer_
 }, error = function(e) NA_integer_)
 
-h_index_date <- if (is.na(h_index)) h_index_fallback_date else format(Sys.Date(), "%B %Y")
-if (is.na(h_index)) h_index <- h_index_fallback
+cached <- read.dcf(h_index_cache, fields = c("h_index", "as_of"))
+if (is.na(h_index)) {
+  h_index <- as.integer(cached[1, "h_index"])
+  h_index_date <- cached[1, "as_of"]
+} else {
+  h_index_date <- format(Sys.Date(), "%B %Y")
+  if (!identical(c(as.character(h_index), h_index_date), unname(cached[1, ]))) {
+    write.dcf(data.frame(h_index = h_index, as_of = h_index_date), h_index_cache)
+  }
+}
 ```
 
 ## Articles
