@@ -13,6 +13,18 @@
 **/fonts/*
 **/LICENSE
 *.pdf
+*.html
+**/*_files/*
+
 *.blg
 .DS_Store
 
+quarto-cv/hyndman/*
+quarto-cv/awesomecv/*
+quarto-cv/jarocki/*
+quarto-cv/luxsleek/*
+quarto-cv/moderncv/*
+
+
+# jarocki's entry templates are HTML source, not render output
+!quarto-cv/_extensions/quarto-vitae/jarocki/**/*.html
