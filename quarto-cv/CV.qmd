@@ -1,0 +1,286 @@
+---
+name: Abhijit
+surname: Dasgupta
+position: "Statistician/Data Scientist"
+#position: "Professor"
+social:
+  - address: "12410 Milestone Manor Lane, Germantown MD 20876"
+  - phone: "+1 (240) 813-8458"
+  # - website: webbedfeet.netlify.app
+  - email: "adasgupta@araastat.com"
+  - github: webbedfeet
+  - linkedin: abhijit-dasgupta-ds
+date: today
+date-format: "MMMM YYYY"
+format: hyndmancv-pdf
+vitae:
+  templates:
+    detailed: _extensions/quarto-vitae/hyndmancv/entries/detailed.tex
+    brief: _extensions/quarto-vitae/hyndmancv/entries/brief.tex
+    skills: _extensions/quarto-vitae/hyndmancv/entries/skills.tex
+# Bolds the names listed under bold-auth-name in every bibliography entry.
+# post-quarto, so it runs after the vitae filter has run citeproc.
+filters:
+  - at: post-quarto
+    path: bold-me.lua
+bold-auth-name:
+  - family: Dasgupta
+    given: Abhijit
+papersize: letterpaper
+# luxsleek (unlike hyndmancv) doesn't turn off code echo, so set it here.
+# execute:
+#   echo: false
+docname: "Cirruculum vitae"
+# APA 7th edition with the bibliography sort removed, so each listing keeps
+# the order the cell prints it in (newest first), as vitae did.
+---
+
+# Summary
+
+Data science and statistics SME and strategic leader in drug development, specializing in precision diagnostics, Bayesian statistical modeling, and translational biomarker strategy. At AstraZeneca Oncology R\&D, I lead the design and analysis of circulating tumor DNA (ctDNA) diagnostic programs in multiple indications, including the harmonization of cross-platform assays, the development of composite multimodal diagnostics, and the specification of the target product profile for Phase III trials. My work integrates Bayesian hierarchical modeling, clinical trial and study design,  machine learning, survival analysis, real-world evidence, and causal inference to translate complex biomarker data into actionable clinical decisions, \textit{supported by agentic AI tools}, which is communicated effectively to senior leaders. I have contributed to peer-reviewed publications and internal capability-building in advanced statistical methods. I am seeking opportunities to apply  **rigorous quantitative methodology** to high-impact problems in drug development, biomarker development, clinical trials,  precision medicine, or health data science as a contributor and leader.
+
+
+# Current Positions
+
+## Primary
+
+```{r jobs1}
+#| vitae:
+#|   style: detailed
+#|   fields: {what: Position, when: Start, with: Organization, where: Where, why: Description}
+#|   collapse: why
+
+suppressPackageStartupMessages(library(tidyverse))
+tribble(
+  ~Start, ~Position, ~Organization,~Where, ~Description,
+  2026, "Statistical Science Director", "AstraZeneca", "Gaithersburg, MD", "Early oncology clinical trials",
+  2026, "Statistical Science Director", "AstraZeneca", "Gaithersburg, MD", "Bayesian digital twins and prediction",
+  2026, "Statistical Science Director", "AstraZeneca", "Gaithersburg, MD", "Multivariable go/no go decision-making",
+  2020, 'Adjunct Professor', 'George Washington University','Washington DC', 'Big Data and Cloud Computing'
+) %>%
+  mutate(Start = paste0(Start, '--'))
+
+
+```
+
+## Other
+
+```{r jobs}
+#| vitae:
+#|   style: brief
+#|   fields: {what: Position, when: Start, with: Organization, where: Where, why: Description}
+#|   collapse: why
+tribble(
+  ~Start, ~Position, ~Organization,~Where, ~Description,
+  2009, "Director and Chief Data Scientist", "ARAASTAT", "Germantown, MD", "Statistics and Data Science consultant",
+  2009, "Director and Chief Data Scientist", "ARAASTAT", "Germantown, MD","Statistical and predictive analytics, data visualization",
+  2009, "Director and Chief Data Scientist", "ARAASTAT", "Germantown, MD","R and Python training for Data Science and Machine Learning",
+  2016, "Affiliate Faculty", "Department of Systems Biology, George Mason University", "Fairfax, VA",NA,
+  2020, "Adjunct Faculty", "Data Science and Analytics, Georgetown University", "Washington, DC", NA
+) %>%
+  mutate(Start = paste0(Start, '--'))
+
+```
+
+# Past positions
+
+```{r}
+#| echo: false
+#| vitae:
+#|   style: brief
+#|   fields: {what: Position, when: Start, with: Organization, where: Where, why: Description}
+#|   collapse: why
+tribble(
+  ~Start, ~Position, ~Organization,~Where, ~Description,
+  "2025-2026", "Data Science Director", "AstraZeneca", "Gaithersburg, MD", "Statistical Leadership",
+  "2020-2025", "Data Science Associate Director", "AstraZeneca", "Gaithersburg, MD", "scRNA-seq and ctDNA",
+  "2010-2020", "Statistical Consultant", "National Institute of Arthritis, Musculoskeletal and Skin Disorders", "Bethesda, MD", "Observational and clinical studies in rheumatology"
+)
+```
+# Recent Teaching
+
+I am a [Carpentries](https://www.carpentries.org)-certified instructor with
+extensive experience teaching data science using R and Python to a wide variety
+of corporate, government and academic audiences. My classes have included
+programming neophytes as well as experienced analysts looking to enhance their
+skills. Workshop and training clients include Freddie Mac, the State Department
+and Brookings Institute. I regularly lead highly-rated R-based training at
+AstraZeneca and help organize internal data science forums and conferences.
+
+
+```{r cv-table-helper}
+# luxsleek sets the body in two paracol columns, and longtable refuses to run
+# outside one-column mode ("longtable not in 1-column mode"). Plain data frames
+# printed through df-print: kable become longtables, so these two-column
+# listings are written as a borderless tabular instead. Cells hold raw LaTeX
+# (\textbf, \href, \emph), so nothing is escaped.
+cv_table <- function(df, first = 0.17) {
+  rows <- paste(df[[1]], df[[2]], sep = " & ", collapse = " \\\\\n")
+  cat(
+    "\n\\noindent\\begin{tabular}{@{}",
+    ">{\\raggedright\\arraybackslash}p{", first, "\\linewidth}",
+    ">{\\raggedright\\arraybackslash}p{\\dimexpr", 1 - first,
+    "\\linewidth-2\\tabcolsep\\relax}@{}}\n",
+    rows, " \\\\\n\\end{tabular}\n\n",
+    sep = ""
+  )
+}
+```
+
+```{r teaching, results='asis'}
+tribble(
+  ~Start, ~Course, ~Location, ~Notes, ~URL,
+  "2026 -- present", "Big Data and Cloud Computing", "George Washington University", "", "",
+  "2024 -- 2025", "Biological and Biomedical Data Science", "Georgetown University", "", "",
+  "2024 -- 2026", "Data Visualization using R", "AstraZeneca", "", "",
+  "2020 -- 2023", "Practical R", "AstraZeneca", "", "",
+  "2020 -- 2025", "Advanced Data Visualization", "Georgetown University", "", "",
+  "2020 -- 2024", "Big Data Analytics and Cloud Computing", "Georgetown University", "","",
+  "2021", "Data Science using Python", "FAES, NIH", "A 3-day online workshop introducing data science", "https://www.araastat.com/BIOF085",
+  "2021", "Data Visualization using Python", 'FAES, NIH', '', 'https://www.araastat.com/BIOF440',
+  "2019 -- 2020", "Data Visualization using R", "FAES, NIH", "","https://www.araastat.com/BIOF439",
+  "2019", "Programming with R", "Foreign Service Institute, Department of State","3-day workshops introducing R in a Excel-dominant environment","",
+  "2018", "SQL for Programmers", "Brookings Institute","","",
+  "2018 -- 2022", "Carpentries Workshops", "NIH and other locations", "both R- and Python-based", "",
+  "2017", "Machine Learning using Python", "Freddie Mac", "This is a 32-hour corporate training program covering the background, theory, usage ", "",
+  "2017", "Machine Learning using Python", "Freddie Mac", "and implementation of several machine learning methods","",
+  "2017", "Best Practices in Data Analysis", "Joint Statistical Meetings, Baltimore", "This is a continuing education course. I received all A's on my evaluations","",
+  "2016 -- 2020", "Practical R", "FAES, NIH", "Introductory R course", "https://www.araastat.com/BIOF339"
+) %>%
+  mutate(Course = ifelse(URL=="",glue::glue("\\textbf{{{Course}}}"),
+                         glue::glue("\\href{{{URL}}}{{\\textbf{{{Course}}}}}"))) %>%
+  mutate(Notes = ifelse(Notes == '', '', glue::glue("\\emph{{{Notes}}}"))) %>%
+  mutate(Description = paste(Course, Location, sep = ', ')) %>%
+  select( -Location, -URL) %>%
+  group_by(Course) %>%
+  tidyr::gather(unit, value, -Start, -Course) %>%
+  arrange(desc(Start), Course, unit) %>%
+  mutate(Start = ifelse(unit == 'Notes','', Start)) %>%
+  filter(value != '') %>%
+  ungroup() %>%
+  distinct() %>%
+  select(Start, value) %>%
+  cv_table()
+  # mutate(Start= ifelse(Notes == '', Start, ''))
+  # select(Start, Description) %>%
+  # baretable()
+```
+
+# Education and Training
+
+```{r education}
+#| vitae:
+#|   style: detailed
+#|   fields: {what: Degree, when: Year, with: Institution, where: Where, why: What}
+#|   collapse: why
+library(tibble)
+tribble(
+  ~ Degree, ~ Year, ~ Institution, ~ Where,~What,
+  "B.Stat.(Hons.)", '1993', 'Indian Statistical Institute','Kolkata, India',NA,
+  'M.S. in Statistics', '1995','University of Washington','Seattle, WA',NA,
+  'Ph.D. in Biostatistics','2001','University of Washington','Seattle, WA',NA,
+  'Post-doctoral training','2001-2006','National Cancer Institute','Bethesda, MD','Genetic epidemiology, statistical genetics, bioinformatics'
+)
+  # detailed_entries(Degree, Year, Institution, Where)
+```
+
+
+# Work History
+
+```{r previous}
+#| vitae:
+#|   style: detailed
+#|   fields: {what: Position, when: Start, with: Organization, where: Where, why: Description}
+#|   collapse: why
+tribble(
+  ~Start, ~Position, ~Organization,~Where, ~Description,
+  '2018-2021', "Co-chairman", "Department of Bioinformatics and Data Science, FAES Graduate School at NIH","Bethesda, MD", "Oversee the data science and bioinformatics cirruculum",
+  '2018-2021', "Co-chairman", "Department of Bioinformatics and Data Science, FAES Graduate School at NIH","Bethesda, MD","Teach  high-demand classes on R (Practical R, and Data Visualization using R) and Python (Data Visualization using Python)",
+  '2011-2020', "Chief Data Scientist and Co-Founder", "Zansors", "Arlington, VA","Lead technical efforts in R&D, product development",
+  '2011-2020', "Chief Data Scientist and Co-Founder", "Zansors", "Arlington, VA","Algorithms, signal processing, analytics, data visualization",
+  '2011-2020', "Chief Data Scientist and Co-Founder", "Zansors", "Arlington, VA","Work with engineers, app developers, UI/UX experts, business leaders",
+    '2010-2020', "Biostatistician (contractor with Kelly Government Services)", "National Institute for Arthritis, Musculoskeletal and Skin Diseases, NIH", "Bethesda, MD","Statistical and Machine Learning analyses with applications in Rheumatology",
+  '2010-2020', "Biostatistician (contractor with Kelly Government Services)", "National Institute for Arthritis, Musculoskeletal and Skin Diseases, NIH", "Bethesda, MD","Computational statistics, Bayesian methods, machine learning, simulation, survival analysis, regression, visualization",
+  '2010-2020', "Biostatistician (contractor with Kelly Government Services)", "National Institute for Arthritis, Musculoskeletal and Skin Diseases, NIH", "Bethesda, MD","Clinical trials, large administrative databases (Medicare, NIS, NHANES)",
+  '2009-2012', 'Director, Machine Learning','Tranzxn, LLC', 'Gaithersburg, MD', 'Developing models for predicting hospital acquired conditions',
+  '2006-2009', 'Assistant Professor', 'Division of Biostatistics, Thomas Jefferson University', 'Philadelphia, PA','Biostatistics, Bioinformatics, Oncology',
+  '2006-2009', 'Assistant Professor', 'Division of Biostatistics, Thomas Jefferson University', 'Philadelphia, PA','Supported the Kimmel Cancer Center'
+)
+```
+
+
+
+
+# Professional Service
+
+1. Member, Data Safety Monitoring Boards, National Institute of Mental Heath, NIH
+1. Member, NIH SBIR review committees related to neurobiology
+1. Reviewer for various academic journals.
+
+# Professional Memberships
+
+1. American Statistical Association
+
+# Community Leadership
+
+```{r leader, results='asis'}
+tribble(
+  ~Years, ~Position, ~Organization, ~Notes,
+  '2011-2020', 'Co-organizer', 'Statistical Programming DC', "Originally the DC R Users Group, this meetup brings together",
+  '2011-2020', "Co-organizer","Statistical Programming DC", "the DC data science community to share and discuss data science implementations in R and Python",
+  '2018-2019', 'Board of Directors', '\\href{http://www.sanskriti-dc.org}{Sanskriti, Inc.}', 'A socio-cultural organization supporting the Bengali community',
+  '2018-2019', 'Board of Directors', '\\href{http://www.sanskriti-dc.org}{Sanskriti, Inc.}', 'in Montgomery County and the greater DC area',
+  "2013-2016","Board of Directors", "\\href{https://www.datacommunitydc.org}{Data Community DC}",""
+) %>%
+  mutate(Position = glue::glue("\\textbf{{{Position}}}")) %>%
+  mutate(Notes = ifelse(Notes=='', Notes, glue::glue("\\emph{{{Notes}}}"))) %>%
+  tidyr::unite('Description', c('Position','Organization'), sep = ', ') %>%
+  group_by(Years) %>%
+  gather(unit, value, -Years) %>%
+  arrange(desc(Years), unit) %>%
+  ungroup() %>%
+  distinct() %>%
+  mutate(Years = ifelse(unit=='Notes', '', Years)) %>%
+  filter(value!='') %>%
+  select(-unit) %>%
+  cv_table()
+
+```
+
+# Publications
+
+## Ph.D. Thesis
+
+```{r}
+#| vitae:
+#|   style: bibliography
+#| comment: ""
+#| eval: false
+bl |> filter(type=='thesis') |> print_bib()
+```
+
+## Books
+
+```{r}
+#| vitae:
+#|   style: bibliography
+#| comment: ""
+#| eval: false
+bl %>% dplyr::filter(type=='book') %>% arrange(desc(issued)) %>% print_bib()
+```
+
+## Articles
+
+I have 88 peer-reviewed publications and abstracts.  A full listing and citation statistics are available at my [Google Scholar page](https://scholar.google.com/citations?user=EgaGUCwAAAAJ&hl=en){target="_blank"}
+\vspace{0.5cm}
+
+```{r, eval = FALSE}
+bl |> filter(type=='article-journal') |> arrange(desc(issued)) |> select(-URL)
+```
+
+
+
+# Publications
+
+::: {.entries style="bibliography" file="publications.bib"}
+:::
