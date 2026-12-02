@@ -28,3 +28,6 @@ quarto-cv/moderncv/*
 
 # jarocki's entry templates are HTML source, not render output
 !quarto-cv/_extensions/quarto-vitae/jarocki/**/*.html
+
+# LaTeX intermediate from rendering with keep-tex
+quarto-cv/CV.tex
