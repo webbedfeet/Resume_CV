@@ -1,0 +1,115 @@
+---
+name: Abhijit
+surname: Dasgupta
+position: "Statistician/Data Scientist"
+social:
+  - address: "12410 Milestone Manor Lane, Germantown MD 20876"
+  - phone: "+1 (240) 813-8458"
+  - email: "adasgupta@araastat.com"
+  - github: webbedfeet
+  - linkedin: abhijit-dasgupta-ds
+date: today
+date-format: "MMMM YYYY"
+format: hyndmancv-pdf
+vitae:
+  templates:
+    detailed: _extensions/quarto-vitae/hyndmancv/entries/detailed.tex
+    brief: _extensions/quarto-vitae/hyndmancv/entries/brief.tex
+    skills: _extensions/quarto-vitae/hyndmancv/entries/skills.tex
+papersize: letterpaper
+execute:
+  echo: false
+docname: "Résumé"
+# A short resume drawn from CV.qmd. As there, no_dates: true drops the dates:
+#   quarto render Resume.qmd -P no_dates:true -o Resume-nodates.pdf
+params:
+  no_dates: false
+---
+
+```{r setup}
+suppressPackageStartupMessages(library(tidyverse))
+no_dates <- isTRUE(params$no_dates)
+hide_date <- function(x) if (no_dates) rep("", length(x)) else as.character(x)
+
+# Publication counts, from the same sources as CV.qmd: the article count from
+# publications.bib, the h-index from the cache that each CV render refreshes.
+bib_types <- tolower(sub("^@([A-Za-z]+)\\{.*", "\\1",
+                         grep("^@", readLines("publications.bib", encoding = "UTF-8"), value = TRUE)))
+n_articles <- sum(!bib_types %in% c("thesis", "book"))
+h_index <- read.dcf("h-index.dcf", fields = "h_index")[1, 1]
+```
+
+# Summary
+
+Statistical science leader in oncology drug development, specializing in
+precision diagnostics, Bayesian modeling and translational biomarker strategy.
+At AstraZeneca Oncology R\&D, leads the design and analysis of circulating tumor
+DNA (ctDNA) diagnostic programs across multiple indications, including
+cross-platform assay harmonization, composite multimodal diagnostics and target
+product profiles for Phase III trials. Combines Bayesian hierarchical modeling,
+clinical trial design, machine learning, survival analysis, real-world evidence
+and causal inference, supported by agentic AI tools, to turn complex biomarker
+data into clear recommendations for senior leadership. Seeking to apply
+**rigorous quantitative methodology** to high-impact problems in drug and
+biomarker development, clinical trials, precision medicine or health data
+science, as a contributor and leader.
+
+# Current Positions
+
+```{r jobs-primary}
+#| vitae:
+#|   style: detailed
+#|   fields: {what: Position, when: Start, with: Organization, where: Where, why: Description}
+#|   collapse: why
+tribble(
+  ~Start, ~Position, ~Organization, ~Where, ~Description,
+  2026, "Statistical Science Director", "AstraZeneca", "Gaithersburg, MD", "Early oncology clinical trials",
+  2026, "Statistical Science Director", "AstraZeneca", "Gaithersburg, MD", "Bayesian digital twins and prediction",
+  2026, "Statistical Science Director", "AstraZeneca", "Gaithersburg, MD", "Multivariable go/no-go decision-making",
+  2020, "Adjunct Professor", "George Washington University", "Washington, DC", "Big Data and Cloud Computing"
+) %>%
+  mutate(Start = hide_date(paste0(Start, "--")))
+```
+
+```{r jobs-other}
+#| vitae:
+#|   style: brief
+#|   fields: {what: Position, when: Start, with: Organization, where: Where, why: Description}
+#|   collapse: why
+tribble(
+  ~Start, ~Position, ~Organization, ~Where, ~Description,
+  2009, "Director and Chief Data Scientist", "ARAASTAT", "Germantown, MD", "Statistics and data science consulting",
+  2009, "Director and Chief Data Scientist", "ARAASTAT", "Germantown, MD", "Statistical and predictive analytics, data visualization",
+  2009, "Director and Chief Data Scientist", "ARAASTAT", "Germantown, MD", "R and Python training for data science and machine learning",
+  2016, "Affiliate Faculty", "Department of Systems Biology, George Mason University", "Fairfax, VA", "",
+  2020, "Adjunct Faculty", "Data Science and Analytics, Georgetown University", "Washington, DC", ""
+) %>%
+  mutate(Start = hide_date(paste0(Start, "--")))
+```
+
+# Teaching
+
+[Carpentries](https://carpentries.org)-certified instructor in data science, R
+and Python for academic, government and corporate audiences, from programming
+newcomers to experienced analysts. Teaches Big Data and Cloud Computing in
+George Washington University's Master's in Data Science program; previously
+taught graduate courses in data visualization, cloud computing and biomedical
+data science in Georgetown University's Master's in Data Science program. As
+co-chair of the Department of Bioinformatics and Data Science at the FAES
+Graduate School at NIH, directed the data science curriculum and taught its R
+and Python courses. Delivered a 32-hour machine learning program for Freddie Mac
+and workshops for the State Department's Foreign Service Institute and the
+Brookings Institution. Leads highly rated R and AI training at AstraZeneca and
+helps organize its internal data science forums and conferences.
+
+# Publications
+
+Author of `r n_articles` peer-reviewed publications and abstracts (Google
+Scholar h-index `r h_index`) in oncology biomarkers and ctDNA, single-cell
+genomics, cancer bioinformatics, rheumatology and lupus outcomes research,
+Bayesian meta-analysis and statistical methodology. Venues include *Circulation*,
+*Gastroenterology*, *Genome Research*, *JAMA Network Open*, *Journal of Thoracic
+Oncology*, *Annals of the Rheumatic Diseases* and the *Journal of the American
+Statistical Association*. Co-author of the book *Practical Data Science
+Cookbook* (Packt Publishing; first and second editions). Full listing on
+[Google Scholar](https://scholar.google.com/citations?user=EgaGUCwAAAAJ&hl=en).
