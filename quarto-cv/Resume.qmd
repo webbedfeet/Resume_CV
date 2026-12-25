@@ -41,18 +41,17 @@ h_index <- read.dcf("h-index.dcf", fields = "h_index")[1, 1]
 
 # Summary
 
-Statistical science leader in oncology drug development, specializing in
-precision diagnostics, Bayesian modeling and translational biomarker strategy.
-At AstraZeneca Oncology R\&D, leads the design and analysis of circulating tumor
-DNA (ctDNA) diagnostic programs across multiple indications, including
-cross-platform assay harmonization, composite multimodal diagnostics and target
-product profiles for Phase III trials. Combines Bayesian hierarchical modeling,
-clinical trial design, machine learning, survival analysis, real-world evidence
-and causal inference, supported by agentic AI tools, to turn complex biomarker
-data into clear recommendations for senior leadership. Seeking to apply
-**rigorous quantitative methodology** to high-impact problems in drug and
-biomarker development, clinical trials, precision medicine or health data
-science, as a contributor and leader.
+Statistics and data science expert and strategic leader in drug development,
+specializing in early-stage clinical trials, digital twins, precision
+diagnostics and biomarker strategy. At AstraZeneca Oncology R\&D, supports trial
+design and clinical development plans across numerous indications, and uses
+Bayesian hierarchical modeling for clinical prediction and decision-making. Also
+led the design and analysis of multi-indication circulating tumor DNA (ctDNA)
+diagnostic programs, including cross-platform assay harmonization, composite
+multimodal diagnostics and target product profiles for Phase III trials. Draws
+on machine learning, survival analysis, real-world evidence and causal
+inference, supported by agentic AI tools, to turn complex data into actionable
+clinical decisions, communicated effectively to senior leaders.
 
 # Current Positions
 
