@@ -28,8 +28,8 @@ bold-auth-name:
     given: Abhijit
 papersize: letterpaper
 # luxsleek (unlike hyndmancv) doesn't turn off code echo, so set it here.
-# execute:
-#   echo: false
+execute:
+  echo: false
 docname: "Cirruculum vitae"
 # Chicago author-date, numbered and sorted newest first: the newest
 # publication is 1, the oldest has the highest number.
