@@ -264,8 +264,8 @@ tribble(
   ~Years, ~Position, ~Organization, ~Notes,
   '2011-2020', 'Co-organizer', 'Statistical Programming DC', "Originally the DC R Users Group, this meetup brings together",
   '2011-2020', "Co-organizer","Statistical Programming DC", "the DC data science community to share and discuss data science implementations in R and Python",
-  '2018-2019', 'Board of Directors', '\\href{http://www.sanskriti-dc.org}{Sanskriti, Inc.}', 'A socio-cultural organization supporting the Bengali community',
-  '2018-2019', 'Board of Directors', '\\href{http://www.sanskriti-dc.org}{Sanskriti, Inc.}', 'in Montgomery County and the greater DC area',
+  '2018-2019, 2027-', 'Board of Directors', '\\href{http://www.sanskriti-dc.org}{Sanskriti, Inc.}', 'A socio-cultural organization supporting the Bengali community',
+  '2018-2019, 2027-', 'Board of Directors', '\\href{http://www.sanskriti-dc.org}{Sanskriti, Inc.}', 'in Montgomery County and the greater DC area',
   "2013-2016","Board of Directors", "\\href{https://www.datacommunitydc.org}{Data Community DC}",""
 ) %>%
   mutate(Position = glue::glue("\\textbf{{{Position}}}")) %>%
