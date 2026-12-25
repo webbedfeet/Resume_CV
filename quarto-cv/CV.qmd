@@ -30,7 +30,7 @@ papersize: letterpaper
 # luxsleek (unlike hyndmancv) doesn't turn off code echo, so set it here.
 execute:
   echo: false
-docname: "Cirruculum vitae"
+docname: "Curriculum vitae"
 # Chicago author-date, numbered and sorted newest first: the newest
 # publication is 1, the oldest has the highest number.
 csl: chicago-cv-numbered.csl
@@ -229,7 +229,7 @@ tribble(
 #|   collapse: why
 tribble(
   ~Start, ~Position, ~Organization,~Where, ~Description,
-  '2018-2021', "Co-chairman", "Department of Bioinformatics and Data Science, FAES Graduate School at NIH","Bethesda, MD", "Oversee the data science and bioinformatics cirruculum",
+  '2018-2021', "Co-chairman", "Department of Bioinformatics and Data Science, FAES Graduate School at NIH","Bethesda, MD", "Oversee the data science and bioinformatics curriculum",
   '2018-2021', "Co-chairman", "Department of Bioinformatics and Data Science, FAES Graduate School at NIH","Bethesda, MD","Teach  high-demand classes on R (Practical R, and Data Visualization using R) and Python (Data Visualization using Python)",
   '2011-2020', "Chief Data Scientist and Co-Founder", "Zansors", "Arlington, VA","Lead technical efforts in R&D, product development",
   '2011-2020', "Chief Data Scientist and Co-Founder", "Zansors", "Arlington, VA","Algorithms, signal processing, analytics, data visualization",
@@ -249,7 +249,7 @@ tribble(
 
 # Professional Service
 
-1. Member, Data Safety Monitoring Boards, National Institute of Mental Heath, NIH
+1. Member, Data Safety Monitoring Boards, National Institute of Mental Health, NIH
 1. Member, NIH SBIR review committees related to neurobiology
 1. Reviewer for various academic journals.
 
