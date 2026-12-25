@@ -50,7 +50,19 @@ hide_date <- function(x) if (no_dates) rep("", length(x)) else as.character(x)
 
 # Summary
 
-Data science and statistics SME and strategic leader in drug development, specializing in precision diagnostics, Bayesian statistical modeling, and translational biomarker strategy. At AstraZeneca Oncology R\&D, I lead the design and analysis of circulating tumor DNA (ctDNA) diagnostic programs in multiple indications, including the harmonization of cross-platform assays, the development of composite multimodal diagnostics, and the specification of the target product profile for Phase III trials. My work integrates Bayesian hierarchical modeling, clinical trial and study design,  machine learning, survival analysis, real-world evidence, and causal inference to translate complex biomarker data into actionable clinical decisions, \textit{supported by agentic AI tools}, which is communicated effectively to senior leaders. I have contributed to peer-reviewed publications and internal capability-building in advanced statistical methods. I am seeking opportunities to apply  **rigorous quantitative methodology** to high-impact problems in drug development, biomarker development, clinical trials,  precision medicine, or health data science as a contributor and leader.
+Statistics and data science expert and strategic leader in drug development,
+specializing in early-stage clinical trials, digital twins, precision
+diagnostics, and biomarker strategy. At AstraZeneca Oncology R\&D, I support
+trial design and clinical development plans across numerous indications, and
+use Bayesian hierarchical modeling for clinical prediction and
+decision-making. I have also led the design and analysis of multi-indication
+circulating tumor DNA (ctDNA) diagnostic programs, including cross-platform
+assay harmonization, composite multimodal diagnostics, and target product
+profiles for Phase III trials. I draw on machine learning, survival analysis,
+real-world evidence, and causal inference, \textit{supported by agentic AI
+tools}, to turn complex data into actionable clinical decisions that I
+communicate effectively to senior leaders. I have contributed to peer-reviewed
+publications and internal capability-building in advanced statistical methods.
 
 
 # Current Positions
